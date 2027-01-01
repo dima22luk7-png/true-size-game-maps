@@ -206,3 +206,11 @@ output {
     bottom: auto;
   }
 }
+
+.panel .more {
+  font-size: 0.82rem;
+}
+
+.panel .more a {
+  color: inherit;
+}

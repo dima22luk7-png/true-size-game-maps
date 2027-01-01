@@ -4,7 +4,8 @@ Put a video game map on top of a real one, at the same scale. The first map is *
 
 ![Leonida over New York, London, Paris and Tokyo](docs/demo.gif)
 
-**Try it: [vicecitypedia.com/en/map-over-your-city](https://vicecitypedia.com/en/map-over-your-city/)**
+**Try it: [vicecitypedia.com/en/map-over-your-city](https://vicecitypedia.com/en/map-over-your-city/)**  
+**Demo of this repository: [dima22luk7-png.github.io/true-size-game-maps](https://dima22luk7-png.github.io/true-size-game-maps/)**
 
 - Search any city in the world, or a small town near the one on screen
 - Drag, rotate and zoom with a mouse, a finger or the keyboard
@@ -62,6 +63,6 @@ Los Santos, Night City, Skyrim, your own project: a game is one JSON file. The f
 
 - Real-world map: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, [OpenMapTiles](https://openmaptiles.org/), tiles by [OpenFreeMap](https://openfreemap.org/). Keep this credit visible if you reuse the page.
 - Font: [Oswald](https://github.com/googlefonts/OswaldFont), SIL Open Font License 1.1 (`fonts/OFL.txt`).
-- Made by [ViceCityPedia](https://vicecitypedia.com), a fan site about GTA 6.
+- Made by [ViceCityPedia](https://vicecitypedia.com), a fan site about GTA 6. Looking for safes, cars and collectibles instead? That is the [GTA 6 interactive map](https://vicecitypedia.com/en/map/).
 
 This is an unofficial fan project. It is not affiliated with or endorsed by Rockstar Games or Take-Two Interactive. GTA, Leonida and Vice City belong to their owners. The MIT license covers the code, not the games.
