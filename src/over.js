@@ -374,7 +374,7 @@ export class Over {
     g.stroke();
     g.font = `600 13px ${FONT}`;
     g.fillStyle = '#fff';
-    g.fillText(this.lang === 'ru' ? '5 км' : '5 km', 32, n - 17);
+    g.fillText({ ru: '5 км', zh: '5 公里' }[this.lang] ?? '5 km', 32, n - 17);
     g.textAlign = 'right';
     g.font = `600 24px ${HEAD}`;
     g.fillText(site, n - 28, n - 36);

@@ -22,7 +22,9 @@ const ROADS = {
   motorway: ['#8c6a5c', 1.75, 0.65, 4],
 };
 const PLACES = { city: 0, town: 1, village: 2, suburb: 2, quarter: 3, neighbourhood: 4, hamlet: 5 };
-const NAMES = ['class', 'rank', 'capital', 'name', 'name:latin', 'name:en', 'name:ru'];
+const LOCAL = { en: ['name:en'], ru: ['name:ru'], zh: ['name:zh-Hans', 'name:zh', 'name:en'] };
+const SPELLED = ['name', 'name:latin', ...new Set(Object.values(LOCAL).flat())];
+const NAMES = ['class', 'rank', 'capital', ...SPELLED];
 const WANT = {
   landcover: { keys: ['class'], keep: (q) => q.class === 'wood' || q.class === 'grass' },
   park: { keys: ['class'], keep: (q, t) => t === 3 },
@@ -67,7 +69,10 @@ export class Basemap {
     this.failed = false;
   }
   name(q) {
-    return (this.lang === 'ru' ? q['name:ru'] : q['name:en']) || q['name:latin'] || q.name || '';
+    const key = (LOCAL[this.lang] ?? LOCAL.en).find((k) => q[k]);
+    // Small places in China often have only the local name, and that is the Chinese one.
+    if (this.lang === 'zh' && !/^name:zh/.test(key) && /^[\u4e00-\u9fff]+$/.test(q.name)) return q.name;
+    return q[key] || q['name:latin'] || q.name || '';
   }
   get(z, x, y) {
     const n = 2 ** z;
@@ -229,14 +234,14 @@ export class Basemap {
           .replace(/[\u0300-\u036f]/g, '')
           .toLowerCase()
           .replace(/ё/g, 'е')
-          .replace(/[^a-zа-я0-9]+/g, ' ')
+          .replace(/[^a-zа-я0-9\u4e00-\u9fff]+/g, ' ')
           .trim(),
       q = plain(text),
       z = 8,
       n = 2 ** z,
       u = await tileUrl(),
       jobs = [];
-    if (q.length < 3) return null;
+    if (q.length < (/[\u4e00-\u9fff]/.test(q) ? 2 : 3)) return null;
     for (let a = -2; a <= 2; a++)
       for (let b = -2; b <= 2; b++) jobs.push([Math.floor(x * n) + a, Math.floor(y * n) + b]);
     const rows = (
@@ -248,7 +253,7 @@ export class Basemap {
             e = L?.extent ?? 4096;
           return (L?.features ?? []).map((f) => ({
             name: this.name(f.props),
-            all: ['name', 'name:en', 'name:ru', 'name:latin'].map((k) => plain(f.props[k])),
+            all: SPELLED.map((k) => plain(f.props[k])),
             order: PLACES[f.props.class],
             x: (a + f.lines[0][0] / e) / n,
             y: (b + f.lines[0][1] / e) / n,

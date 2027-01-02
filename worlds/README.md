@@ -24,7 +24,7 @@ A game is one JSON file. Everything is in **metres from the centre of the map**:
 | `land`             | Coastline: closed rings, lakes are rings too (even-odd fill).                                               |
 | `urban`            | Built-up areas, drawn lighter. Can be `[]`.                                                                 |
 | `roads`, `runways` | Lines. Main roads only: this is a silhouette, not a road atlas.                                             |
-| `places`           | Names. `s`: 1 = big city, 2 = town, 3 = only when zoomed in. Other languages are optional (`"ru"`, `"de"`). |
+| `places`           | Names. `s`: 1 = big city, 2 = town, 3 = only when zoomed in. Other languages are optional (`"ru"`, `"zh"`). |
 
 ## Rules
 

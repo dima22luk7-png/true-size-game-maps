@@ -378,6 +378,22 @@ Shanghai|Шанхай|31.230|121.474
 Guangzhou|Гуанчжоу|23.129|113.274
 Shenzhen|Шэньчжэнь|22.553|114.068
 Chengdu|Чэнду|30.660|104.066
+Chongqing|Чунцин|29.563|106.551
+Hangzhou|Ханчжоу|30.274|120.155
+Wuhan|Ухань|30.583|114.290
+Xi'an|Сиань|34.265|108.954
+Nanjing|Нанкин|32.050|118.780
+Tianjin|Тяньцзинь|39.125|117.195
+Suzhou|Сучжоу|31.305|120.600
+Changsha|Чанша|28.200|112.970
+Qingdao|Циндао|36.090|120.370
+Xiamen|Сямынь|24.475|118.110
+Shenyang|Шэньян|41.800|123.430
+Harbin|Харбин|45.760|126.640
+Zhengzhou|Чжэнчжоу|34.750|113.650
+Kunming|Куньмин|25.040|102.710
+Dalian|Далянь|38.910|121.610
+Macau|Макао|22.190|113.550
 Hong Kong|Гонконг|22.319|114.169
 Taipei|Тайбэй|25.043|121.535
 Kaohsiung|Гаосюн|22.637|120.311
@@ -422,12 +438,15 @@ Auckland|Окленд|-36.869|174.763
 Wellington|Веллингтон|-41.297|174.776
 Christchurch|Крайстчерч|-43.532|172.637`;
 
-export const CITIES = LIST.split('\n').map((row) => { const [en, ru, lat, lon] = row.split('|'); return { en, ru, lat: +lat, lon: +lon }; });
+// Chinese names for the cities people in China look for first; any other city can be typed in English.
+const ZH = { Beijing: '北京', Shanghai: '上海', Guangzhou: '广州', Shenzhen: '深圳', Chengdu: '成都', Chongqing: '重庆', Hangzhou: '杭州', Wuhan: '武汉', "Xi'an": '西安', Nanjing: '南京', Tianjin: '天津', Suzhou: '苏州', Changsha: '长沙', Qingdao: '青岛', Xiamen: '厦门', Shenyang: '沈阳', Harbin: '哈尔滨', Zhengzhou: '郑州', Kunming: '昆明', Dalian: '大连', 'Hong Kong': '香港', Macau: '澳门', Taipei: '台北', Kaohsiung: '高雄', Tokyo: '东京', Osaka: '大阪', Seoul: '首尔', Singapore: '新加坡', 'Kuala Lumpur': '吉隆坡', Bangkok: '曼谷', Sydney: '悉尼', Melbourne: '墨尔本', London: '伦敦', Paris: '巴黎', Berlin: '柏林', 'New York': '纽约', 'Los Angeles': '洛杉矶', 'San Francisco': '旧金山', Miami: '迈阿密', Chicago: '芝加哥', Toronto: '多伦多', Vancouver: '温哥华', Moscow: '莫斯科' };
+export const CITIES = LIST.split('\n').map((row) => { const [en, ru, lat, lon] = row.split('|'); return { en, ru, zh: ZH[en], lat: +lat, lon: +lon }; });
 
 const plain = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/gi, 'l').toLowerCase().replace(/ё/g, 'е').replace(/[^a-zа-я0-9]+/g, ' ').trim();
-// Works in English and Russian: exact name first, then the start of the name, then the start of any word.
-const ALIAS = { kiev: 'kyiv', nyc: 'new york', 'new york city': 'new york', ny: 'new york', la: 'los angeles', sf: 'san francisco', 'saint louis': 'st louis', 'washington dc': 'washington', quebec: 'quebec city', saigon: 'ho chi minh city', bangalore: 'bengaluru', bombay: 'mumbai', calcutta: 'kolkata', newcastle: 'newcastle upon tyne', munchen: 'munich', koln: 'cologne', wien: 'vienna', roma: 'rome', milano: 'milan', lisboa: 'lisbon', moskva: 'moscow', 'st petersburg': 'saint petersburg', homel: 'gomel', hrodna: 'grodno', питер: 'санкт петербург', спб: 'санкт петербург', петербург: 'санкт петербург', мск: 'москва', екб: 'екатеринбург', 'алма ата': 'алматы', 'нур султан': 'астана', караганды: 'караганда', актюбинск: 'актобе', чимкент: 'шымкент' };
+// Works in English and Russian (and in Chinese for the cities above): exact name first, then the start of the name, then the start of any word.
+const ALIAS = { kiev: 'kyiv', xian: 'xi an', macao: 'macau', nyc: 'new york', 'new york city': 'new york', ny: 'new york', la: 'los angeles', sf: 'san francisco', 'saint louis': 'st louis', 'washington dc': 'washington', quebec: 'quebec city', saigon: 'ho chi minh city', bangalore: 'bengaluru', bombay: 'mumbai', calcutta: 'kolkata', newcastle: 'newcastle upon tyne', munchen: 'munich', koln: 'cologne', wien: 'vienna', roma: 'rome', milano: 'milan', lisboa: 'lisbon', moskva: 'moscow', 'st petersburg': 'saint petersburg', homel: 'gomel', hrodna: 'grodno', питер: 'санкт петербург', спб: 'санкт петербург', петербург: 'санкт петербург', мск: 'москва', екб: 'екатеринбург', 'алма ата': 'алматы', 'нур султан': 'астана', караганды: 'караганда', актюбинск: 'актобе', чимкент: 'шымкент' };
 export function findCity(text) {
+  const han = String(text).trim().replace(/市$/, ''), named = han && CITIES.find((c) => c.zh === han); if (named) return named;
   let q = plain(text); if (!q) return null; q = ALIAS[q] ?? q; if (!q) return null;
   const rows = CITIES.map((c) => [plain(c.en), plain(c.ru), c]);
   return (rows.find((r) => r[0] === q || r[1] === q) ?? (q.length > 2 ? rows.find((r) => r[0].startsWith(q) || r[1].startsWith(q)) ?? rows.find((r) => ` ${r[0]}`.includes(` ${q}`) || ` ${r[1]}`.includes(` ${q}`)) : null))?.[2] ?? null;

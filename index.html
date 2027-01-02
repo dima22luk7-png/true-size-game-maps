@@ -23,26 +23,27 @@
       ></canvas>
 
       <section class="panel">
-        <h1>True-size game maps</h1>
-        <p>Leonida from GTA 6 on a real map, same scale. Drag it.</p>
+        <h1 data-zh="真实大小的游戏地图">True-size game maps</h1>
+        <p data-zh="GTA 6 的雷奥奈达，按同一比例放在真实地图上。拖动它试试。">Leonida from GTA 6 on a real map, same scale. Drag it.</p>
         <p class="more">
-          <a href="https://vicecitypedia.com/en/map/">GTA 6 interactive map with every guide location</a> ·
-          <a href="https://github.com/dima22luk7-png/true-size-game-maps">Source code</a>
+          <a href="https://vicecitypedia.com/en/map/" data-zh="GTA 6 互动地图（英文）">GTA 6 interactive map with every guide location</a> ·
+          <a href="https://github.com/dima22luk7-png/true-size-game-maps" data-zh="源代码">Source code</a> ·
+          <a href="?lang=en">English</a> · <a href="?lang=zh" lang="zh-CN">中文</a>
         </p>
         <form id="find">
           <input id="city" list="cities" placeholder="Your city" aria-label="Your city" autocomplete="off" />
           <datalist id="cities"></datalist>
-          <button>Show</button>
+          <button data-zh="显示">Show</button>
         </form>
         <h2 id="name"></h2>
         <dl id="under"></dl>
         <label
-          >Rotate <input id="turn" type="range" min="-180" max="180" value="0" />
+          ><span data-zh="旋转">Rotate</span> <input id="turn" type="range" min="-180" max="180" value="0" />
           <output id="deg">0°</output></label
         >
         <div class="row">
-          <button id="picture" type="button">Save picture</button>
-          <button id="link" type="button" class="quiet">Copy link</button>
+          <button id="picture" type="button" data-zh="保存图片">Save picture</button>
+          <button id="link" type="button" class="quiet" data-zh="复制链接">Copy link</button>
         </div>
       </section>
 

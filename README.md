@@ -1,5 +1,7 @@
 # True-size game maps
 
+English | [简体中文](README.zh-CN.md)
+
 Put a video game map on top of a real one, at the same scale. The first map is **Leonida from GTA 6**.
 
 ![Leonida over New York, London, Paris and Tokyo](docs/demo.gif)
@@ -34,7 +36,7 @@ The whole thing is one `<canvas>` and about 1,100 lines of plain JavaScript, plu
 | `src/mvt.js`          | Reads vector tiles                                                                               |
 | `src/basemap.js`      | Draws the dark world map from [OpenFreeMap](https://openfreemap.org) tiles and finds place names |
 | `src/over.js`         | Draws the game map at true size, handles dragging and rotation, exports the picture              |
-| `src/cities.js`       | City search in English and Russian                                                               |
+| `src/cities.js`       | City search in English and Russian, big cities also in Chinese                                   |
 | `worlds/leonida.json` | Outline, main roads and place names of Leonida, in metres                                        |
 
 Web maps stretch land the further you go from the equator. The game map is resized for the latitude it lies on, so it stays the same size in kilometres in Oslo and in Singapore.
